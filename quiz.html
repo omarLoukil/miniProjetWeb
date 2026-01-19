@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Programmation - LOUKIL OMAR</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .question {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background-color: var(--light-bg);
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+        }
+        .question h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .option {
+            padding: 0.75rem;
+            background-color: var(--white);
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .option:hover {
+            border-color: var(--secondary-color);
+            background-color: #fff7ed;
+        }
+        .option input {
+            margin-right: 0.5rem;
+            cursor: pointer;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .submit-btn:hover {
+            background-color: #ea580c;
+            transform: translateY(-2px);
+        }
+        .result {
+            display: none;
+            margin-top: 2rem;
+            padding: 2rem;
+            background-color: var(--light-bg);
+            border-radius: 12px;
+            text-align: center;
+        }
+        .result.show {
+            display: block;
+        }
+        .score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin: 1rem 0;
+        }
+        .answers-list {
+            text-align: left;
+            margin-top: 2rem;
+        }
+        .answer-item {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background-color: var(--white);
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+        .correct {
+            color: #10b981;
+            font-weight: 600;
+        }
+        .incorrect {
+            color: #ef4444;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">LOUKIL OMAR</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="parcours.html">Parcours</a></li>
+                <li><a href="competences.html">Compétences</a></li>
+                <li><a href="experiences.html">Expériences</a></li>
+                <li><a href="formations.html">Formations</a></li>
+                <li><a href="projets.html">Projets</a></li>
+                <li><a href="passions.html">Passions</a></li>
+                <li><a href="quiz.html" class="active">Quiz</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section">
+            <h1 class="section-title">Quiz sur la Programmation Web</h1>
+            <p class="section-subtitle">Testez vos connaissances en développement web !</p>
+
+            <div class="quiz-container">
+                <form id="quizForm">
+                    <!-- Question 1 -->
+                    <div class="question">
+                        <h3>1. Que signifie HTML ?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q1" value="a">
+                                Hyper Text Markup Language
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="b">
+                                High Tech Modern Language
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="c">
+                                Home Tool Markup Language
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="d">
+                                Hyperlinks and Text Markup Language
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="question">
+                        <h3>2. Quel langage est utilisé pour styliser les pages web ?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q2" value="a">
+                                JavaScript
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="b">
+                                CSS
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="c">
+                                Python
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="d">
+                                HTML
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="question">
+                        <h3>3. Quelle balise HTML est utilisée pour créer un lien hypertexte ?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q3" value="a">
+                                &lt;link&gt;
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="b">
+                                &lt;a&gt;
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="c">
+                                &lt;href&gt;
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="d">
+                                &lt;url&gt;
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 4 -->
+                    <div class="question">
+                        <h3>4. Quel est le framework JavaScript utilisé pour créer des interfaces utilisateur ?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q4" value="a">
+                                Laravel
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="b">
+                                Django
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="c">
+                                React
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="d">
+                                Spring
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 5 -->
+                    <div class="question">
+                        <h3>5. Quelle propriété CSS est utilisée pour changer la couleur du texte ?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q5" value="a">
+                                text-color
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="b">
+                                font-color
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="c">
+                                color
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="d">
+                                text-style
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 6 -->
+                    <div class="question">
+                        <h3>6. Que signifie SQL ?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q6" value="a">
+                                Structured Query Language
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q6" value="b">
+                                Simple Question Language
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q6" value="c">
+                                Standard Query List
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q6" value="d">
+                                System Query Language
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 7 -->
+                    <div class="question">
+                        <h3>7. Quel est le langage de programmation côté serveur le plus populaire ?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q7" value="a">
+                                JavaScript
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q7" value="b">
+                                PHP
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q7" value="c">
+                                CSS
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q7" value="d">
+                                HTML
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 8 -->
+                    <div class="question">
+                        <h3>8. Quelle méthode HTTP est utilisée pour envoyer des données à un serveur ?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q8" value="a">
+                                GET
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q8" value="b">
+                                POST
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q8" value="c">
+                                DELETE
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q8" value="d">
+                                PUT
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 9 -->
+                    <div class="question">
+                        <h3>9. Quel framework PHP est connu pour son architecture MVC ?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q9" value="a">
+                                React
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q9" value="b">
+                                Laravel
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q9" value="c">
+                                Angular
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q9" value="d">
+                                Vue.js
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 10 -->
+                    <div class="question">
+                        <h3>10. Quelle est la fonction de JavaScript pour afficher un message dans la console ?</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q10" value="a">
+                                alert()
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q10" value="b">
+                                print()
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q10" value="c">
+                                console.log()
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q10" value="d">
+                                display()
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Valider mes réponses</button>
+                </form>
+
+                <div id="result" class="result">
+                    <h2>Résultat du Quiz</h2>
+                    <div class="score" id="score"></div>
+                    <p id="message"></p>
+                    <div class="answers-list" id="answersList"></div>
+                    <button onclick="location.reload()" class="btn btn-primary" style="margin-top: 2rem;">Recommencer</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 LOUKIL OMAR. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        // CODE JAVASCRIPT INTÉGRÉ DIRECTEMENT
+        const correctAnswers = {
+            q1: 'a', q2: 'b', q3: 'b', q4: 'c', q5: 'c',
+            q6: 'a', q7: 'b', q8: 'b', q9: 'b', q10: 'c'
+        };
+
+        const questionsDetails = {
+            q1: { question: "Que signifie HTML ?", correct: "Hyper Text Markup Language" },
+            q2: { question: "Quel langage est utilisé pour styliser les pages web ?", correct: "CSS" },
+            q3: { question: "Quelle balise HTML est utilisée pour créer un lien hypertexte ?", correct: "<a>" },
+            q4: { question: "Quel est le framework JavaScript utilisé pour créer des interfaces utilisateur ?", correct: "React" },
+            q5: { question: "Quelle propriété CSS est utilisée pour changer la couleur du texte ?", correct: "color" },
+            q6: { question: "Que signifie SQL ?", correct: "Structured Query Language" },
+            q7: { question: "Quel est le langage de programmation côté serveur le plus populaire ?", correct: "PHP" },
+            q8: { question: "Quelle méthode HTTP est utilisée pour envoyer des données à un serveur ?", correct: "POST" },
+            q9: { question: "Quel framework PHP est connu pour son architecture MVC ?", correct: "Laravel" },
+            q10: { question: "Quelle est la fonction de JavaScript pour afficher un message dans la console ?", correct: "console.log()" }
+        };
+
+        document.getElementById('quizForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            let score = 0;
+            let totalQuestions = Object.keys(correctAnswers).length;
+            let userAnswers = {};
+            
+            for (let question in correctAnswers) {
+                const userAnswer = document.querySelector(`input[name="${question}"]:checked`);
+                if (userAnswer) {
+                    userAnswers[question] = userAnswer.value;
+                    if (userAnswer.value === correctAnswers[question]) {
+                        score++;
+                    }
+                } else {
+                    userAnswers[question] = null;
+                }
+            }
+            
+            const percentage = (score / totalQuestions) * 100;
+            displayResult(score, totalQuestions, percentage, userAnswers);
+        });
+
+        function displayResult(score, total, percentage, userAnswers) {
+            const resultDiv = document.getElementById('result');
+            const scoreDiv = document.getElementById('score');
+            const messageP = document.getElementById('message');
+            const answersListDiv = document.getElementById('answersList');
+            
+            scoreDiv.textContent = `${score}/${total}`;
+            
+            let message = '';
+            if (percentage === 100) {
+                message = '🎉 Parfait ! Vous maîtrisez parfaitement la programmation web !';
+            } else if (percentage >= 80) {
+                message = '👏 Excellent travail ! Vous avez de très bonnes connaissances !';
+            } else if (percentage >= 60) {
+                message = '👍 Bien joué ! Continuez à apprendre !';
+            } else if (percentage >= 40) {
+                message = '💪 Pas mal ! Il y a encore quelques concepts à réviser.';
+            } else {
+                message = '📚 Continuez à étudier, vous allez progresser !';
+            }
+            
+            messageP.textContent = message;
+            
+            let answersHTML = '<h3 style="color: var(--primary-color); margin-bottom: 1rem;">📋 Réponses correctes :</h3>';
+            
+            for (let question in correctAnswers) {
+                const isCorrect = userAnswers[question] === correctAnswers[question];
+                const detail = questionsDetails[question];
+                const statusClass = isCorrect ? 'correct' : 'incorrect';
+                const statusIcon = isCorrect ? '✓' : '✗';
+                
+                answersHTML += `
+                    <div class="answer-item">
+                        <p><strong>${detail.question}</strong></p>
+                        <p class="${statusClass}">${statusIcon} Réponse correcte : ${detail.correct}</p>
+                        ${!isCorrect && userAnswers[question] ? '<p style="color: #ef4444;">Votre réponse était incorrecte</p>' : ''}
+                        ${!userAnswers[question] ? '<p style="color: #f59e0b;">Vous n\'avez pas répondu à cette question</p>' : ''}
+                    </div>
+                `;
+            }
+            
+            answersListDiv.innerHTML = answersHTML;
+            document.getElementById('quizForm').style.display = 'none';
+            resultDiv.classList.add('show');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

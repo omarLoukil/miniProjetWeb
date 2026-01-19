@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compétences - LOUKIL OMAR</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Style pour les barres de progression */
+        .skill-bar {
+            margin-bottom: 1.5rem;
+        }
+        
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .skill-percentage {
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background-color: var(--light-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 20px;
+            transition: width 2s ease-in-out;
+            width: 0;
+            animation: fillBar 2s ease-in-out forwards;
+        }
+        
+        @keyframes fillBar {
+            from { width: 0; }
+        }
+        
+        /* Badges pour les compétences interpersonnelles */
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        .badge {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .badge:hover {
+            transform: translateY(-5px) scale(1.05);
+        }
+        
+        /* Cercles de progression pour les langues */
+        .language-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: conic-gradient(var(--secondary-color) 0deg, var(--secondary-color) var(--progress), var(--light-bg) var(--progress));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            position: relative;
+        }
+        
+        .language-circle::before {
+            content: '';
+            width: 90px;
+            height: 90px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        .language-circle-text {
+            position: relative;
+            z-index: 1;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">LOUKIL OMAR</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="parcours.html">Parcours</a></li>
+                <li><a href="competences.html" class="active">Compétences</a></li>
+                <li><a href="experiences.html">Expériences</a></li>
+                <li><a href="formations.html">Formations</a></li>
+                <li><a href="projets.html">Projets</a></li>
+                <li><a href="passions.html">Passions</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section">
+            <h1 class="section-title">Mes Compétences Techniques</h1>
+            <p class="section-subtitle">Technologies et outils que je maîtrise</p>
+
+            <div class="skills-container">
+                <!-- Langages de Programmation -->
+                <div class="skill-category">
+                    <h3>💻 Langages de Programmation</h3>
+                    
+                    <div class="skill-bar">
+                        <div class="skill-name">
+                            <span>C#</span>
+                            <span class="skill-percentage">90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-bar">
+                        <div class="skill-name">
+                            <span>Java</span>
+                            <span class="skill-percentage">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-bar">
+                        <div class="skill-name">
+                            <span>PHP</span>
+                            <span class="skill-percentage">80%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-bar">
+                        <div class="skill-name">
+                            <span>JavaScript</span>
+                            <span class="skill-percentage">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-bar">
+                        <div class="skill-name">
+                            <span>SQL</span>
+                            <span class="skill-percentage">90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-bar">
+                        <div class="skill-name">
+                            <span>XML</span>
+                            <span class="skill-percentage">70%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 70%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Frameworks -->
+                <div class="skill-category">
+                    <h3>🛠️ Frameworks et Technologies</h3>
+                    
+                    <div class="skill-bar">
+                        <div class="skill-name">
+                            <span>.NET Framework</span>
+                            <span class="skill-percentage">90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-bar">
+                        <div class="skill-name">
+                            <span>Entity Framework</span>
+                            <span class="skill-percentage">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-bar">
+                        <div class="skill-name">
+                            <span>Spring Boot</span>
+                            <span class="skill-percentage">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-bar">
+                        <div class="skill-name">
+                            <span>Laravel</span>
+                            <span class="skill-percentage">75%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-bar">
+                        <div class="skill-name">
+                            <span>Angular</span>
+                            <span class="skill-percentage">70%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 70%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-bar">
+                        <div class="skill-name">
+                            <span>Flutter</span>
+                            <span class="skill-percentage">75%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bases de Données -->
+                <div class="skill-category">
+                    <h3>🗄️ Bases de Données</h3>
+                    
+                    <div class="skill-bar">
+                        <div class="skill-name">
+                            <span>PostgreSQL</span>
+                            <span class="skill-percentage">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-bar">
+                        <div class="skill-name">
+                            <span>MySQL</span>
+                            <span class="skill-percentage">90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-bar">
+                        <div class="skill-name">
+                            <span>SQL Server</span>
+                            <span class="skill-percentage">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-bar">
+                        <div class="skill-name">
+                            <span>Oracle SQL</span>
+                            <span class="skill-percentage">70%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 70%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Outils -->
+                <div class="skill-category">
+                    <h3>⚙️ Outils et Environnements</h3>
+                    
+                    <div class="skill-bar">
+                        <div class="skill-name">
+                            <span>Odoo 15</span>
+                            <span class="skill-percentage">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-bar">
+                        <div class="skill-name">
+                            <span>Git / GitHub</span>
+                            <span class="skill-percentage">90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Méthodologies -->
+                <div class="skill-category">
+                    <h3>📋 Méthodologies</h3>
+                    
+                    <div class="skill-bar">
+                        <div class="skill-name">
+                            <span>Agile SCRUM</span>
+                            <span class="skill-percentage">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-bar">
+                        <div class="skill-name">
+                            <span>UML</span>
+                            <span class="skill-percentage">75%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-bar">
+                        <div class="skill-name">
+                            <span>Merise</span>
+                            <span class="skill-percentage">70%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 70%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compétences Interpersonnelles avec Badges -->
+            <section style="margin-top: 4rem;">
+                <h2 class="section-title" style="font-size: 2rem;">💼 Compétences Interpersonnelles</h2>
+                <div class="badge-container" style="margin-top: 2rem;">
+                    <div class="badge">🤝 Travail en Équipe</div>
+                    <div class="badge">🔄 Adaptabilité</div>
+                    <div class="badge">💬 Communication</div>
+                    <div class="badge">🎯 Résolution de Problèmes</div>
+                    <div class="badge">⏱️ Gestion du Temps</div>
+                    <div class="badge">🎨 Créativité</div>
+                    <div class="badge">📚 Apprentissage Continu</div>
+                    <div class="badge">💪 Persévérance</div>
+                </div>
+            </section>
+
+            <!-- Langues avec Cercles -->
+            <section style="margin-top: 4rem;">
+                <h2 class="section-title" style="font-size: 2rem;">🌐 Langues</h2>
+                <div class="cards-grid">
+                    <div class="card" style="text-align: center;">
+                        <div class="language-circle" style="--progress: 360deg;">
+                            <div class="language-circle-text">100%</div>
+                        </div>
+                        <h3>🇹🇳 Arabe</h3>
+                        <p><strong>Langue maternelle</strong></p>
+                        <p style="color: var(--text-light);">Maîtrise complète</p>
+                    </div>
+                    <div class="card" style="text-align: center;">
+                        <div class="language-circle" style="--progress: 306deg;">
+                            <div class="language-circle-text">85%</div>
+                        </div>
+                        <h3>🇬🇧 Anglais</h3>
+                        <p><strong>Courant</strong></p>
+                        <p style="color: var(--text-light);">Communication professionnelle</p>
+                    </div>
+                    <div class="card" style="text-align: center;">
+                        <div class="language-circle" style="--progress: 252deg;">
+                            <div class="language-circle-text">70%</div>
+                        </div>
+                        <h3>🇫🇷 Français</h3>
+                        <p><strong>Intermédiaire</strong></p>
+                        <p style="color: var(--text-light);">Usage professionnel</p>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 LOUKIL OMAR. Tous droits réservés.</p>
+    </footer>
+</body>
+</html>
